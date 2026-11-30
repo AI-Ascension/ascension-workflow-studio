@@ -18,8 +18,16 @@ is live or deployed. The compatibility lock against the Phase 1 owner heads is i
 
 ![The Studio designer in fixture mode, showing a workflow definition contract, bounded JSON editor and semantic node list](docs/evidence/screenshots/studio-designer-chromium.png)
 
-To try it, run `npm ci` and `npm run dev` (Vite serves the app locally). Local
-commands are listed in [`docs/operations/DEVELOPMENT.md`](docs/operations/DEVELOPMENT.md).
+## Try the offline fixture
+
+```sh
+npm ci
+npm run dev
+```
+
+Open the local address printed by Vite. The fixture lets you inspect the designer without a harness process. Follow the [development guide](docs/operations/DEVELOPMENT.md) for checks and the [integration contract](docs/architecture/phase1-integration.md) before connecting a harness.
+
+## Inspect a recorded run
 
 Recorded-run candidate inspection is available through **Recorded runs** and its
 ZIP file picker. See [recorded-run import](docs/architecture/recorded-run-import.md)
