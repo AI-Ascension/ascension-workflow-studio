@@ -40,7 +40,6 @@ test('measures gzip bytes of the core route JavaScript separately from lazy chun
   const { dist, core, lazy } = writeDist(t);
   const result = measureBundleBudget(dist);
   assert.equal(result.profile, 'PERF-08');
-  assert.equal(result.threshold_bytes, 1_500_000);
   assert.deepEqual(result.core_route.files, ['assets/index-abc.js']);
   assert.equal(result.core_route.raw_bytes, core.length);
   assert.equal(result.core_route.gzip_bytes, gzipSync(Buffer.from(core), { level: 6 }).length);
@@ -54,24 +53,19 @@ test('measures gzip bytes of the core route JavaScript separately from lazy chun
   assert.equal(result.within_budget, true);
 });
 
-test('reports an over-budget core route without changing the threshold', (t) => {
-  const { dist } = writeDist(t);
-  const tight = measureBundleBudget(dist, { thresholdBytes: 10 });
-  assert.equal(tight.threshold_bytes, 10);
-  assert.equal(tight.within_budget, false);
-  assert.equal(measureBundleBudget(dist).threshold_bytes, 1_500_000);
-});
-
-test('a core route exactly at the threshold is within budget', (t) => {
+test('uses an inclusive budget limit and preserves the default after overrides', (t) => {
   const { dist } = writeDist(t);
   const exact = measureBundleBudget(dist).core_route.gzip_bytes;
   assert.equal(measureBundleBudget(dist, { thresholdBytes: exact }).within_budget, true);
-  assert.equal(measureBundleBudget(dist, { thresholdBytes: exact - 1 }).within_budget, false);
+  const below = measureBundleBudget(dist, { thresholdBytes: exact - 1 });
+  assert.equal(below.within_budget, false);
+  assert.equal(below.threshold_bytes, exact - 1);
+  assert.equal(measureBundleBudget(dist).threshold_bytes, readPerf08Threshold().thresholdBytes);
 });
 
 test('refuses a missing build, a dangling script reference and a route with no JavaScript', (t) => {
-  assert.throws(() => measureBundleBudget(join(tmpdir(), 'studio-no-such-dist')), /run `npm run build`/);
   const dangling = writeDist(t, { head: '<script type="module" src="/assets/missing.js"></script>' });
+  assert.throws(() => measureBundleBudget(join(dangling.dist, 'missing-build')), /run `npm run build`/);
   assert.throws(() => measureBundleBudget(dangling.dist), /no such JavaScript file/);
   const empty = writeDist(t, { head: '<link rel="stylesheet" href="/assets/index.css">' });
   assert.throws(() => measureBundleBudget(empty.dist), /loads no JavaScript eagerly/);
