@@ -26,7 +26,7 @@ the live adapter targets a harness owner API. Evidence is scoped in
 is live or deployed. The compatibility lock against the Phase 1 owner heads is in
 [`docs/architecture/phase1-integration.md`](docs/architecture/phase1-integration.md).
 
-![The Studio designer in fixture mode, showing a workflow definition contract, bounded JSON editor and semantic node list](docs/evidence/screenshots/studio-designer-chromium.webp)
+![The Studio designer in fixture mode, showing a workflow definition contract, bounded JSON editor and semantic node list](docs/evidence/screenshots/studio-designer-chromium.png)
 
 ## Try the offline fixture
 
