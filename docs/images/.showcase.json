@@ -1,0 +1,81 @@
+{
+ "config_sha256": "49c38d02734507c6293afc1c3f4fec704969d03c9bd1df4b1661dd924e1b857a",
+ "fingerprint": "5c5aaaeda963c7c4e67d2e4932192063c9133b10312a6019f947fd87292a6773",
+ "inputs": {
+  "description": "Author and inspect Ascension workflows in a local-first browser app; validation and authority stay in sts2-harness.",
+  "icon_sha256": null,
+  "language": "TypeScript",
+  "license": null,
+  "override_sha256": "1307d1b0b2f75623ae654237b5a381e770af39a356fa1943c7b7880c08714e99",
+  "owner": "AI-Ascension",
+  "repo": "ascension-workflow-studio",
+  "topics": [
+   "ai-ascension",
+   "react",
+   "replay",
+   "slay-the-spire-2",
+   "typescript",
+   "workflow"
+  ],
+  "type": "web-app",
+  "visibility": "public"
+ },
+ "outputs": {
+  "banner.png": {
+   "bytes": 87356,
+   "chips": [
+    {
+     "box": [
+      520,
+      257.9,
+      160.9,
+      38
+     ],
+     "kind": "key",
+     "source": "override",
+     "text": "Node.js 24.16+"
+    },
+    {
+     "box": [
+      692.9,
+      257.9,
+      106.7,
+      38
+     ],
+     "kind": "attr",
+     "source": "override",
+     "text": "React 19"
+    },
+    {
+     "box": [
+      811.6,
+      257.9,
+      154.0,
+      38
+     ],
+     "kind": "attr",
+     "source": "override",
+     "text": "Offline fixture"
+    }
+   ],
+   "fingerprint": "5c5aaaeda963c7c4e67d2e4932192063c9133b10312a6019f947fd87292a6773",
+   "icon_source": "family-wordmark",
+   "px": [
+    2560,
+    720
+   ],
+   "repository_id": 1364045713,
+   "scale": 2,
+   "sha256": "1191fcb62cad63b8cb17f95a6c599e0cba934077cca6ad4a5abece3978c252c4"
+  },
+  "card.svg": {
+   "bytes": 24026,
+   "fingerprint": "5c5aaaeda963c7c4e67d2e4932192063c9133b10312a6019f947fd87292a6773",
+   "repository_id": 1364045713,
+   "sha256": "7a0e3eee307b099d3df33a63c69af60fe9d0497789b100e19f37d859c5ba657c"
+  }
+ },
+ "schema": 1,
+ "skill_version": "1.0.0",
+ "standard": "ct-std-v1"
+}
