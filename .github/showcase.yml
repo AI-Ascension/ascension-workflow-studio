@@ -1,0 +1,3 @@
+chips:
+  key: ["Node.js 24.16+"]
+  attrs: ["React 19", "Offline fixture"]
